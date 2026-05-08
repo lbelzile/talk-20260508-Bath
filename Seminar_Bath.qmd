@@ -433,6 +433,19 @@ Surprisingly, very little work in the area.
 - @Wang:2016 suggest combining multiple goodness-of-fit tests (such as Anderson--Darling or Kolmogorov--Smirnov).
 - unpublished work of @Dkengne:2020 suggests parameter stability plot built using max-stability.
 
+## Efficiency considerations
+
+```{r}
+#| eval: true
+#| echo: false
+#| fig-cap: "Ratios of lengths of asymptotic confidence intervals based on a random sample of $m$ GEV observations and on the sample maximum only."
+#| fig-align: 'center'
+#| out-width: '100%'
+#| fig-width: 10
+#| fig-height: 10
+#| label: fig-ARE
+ knitr::include_graphics("figures/Efficiencies.png")
+```
 
 ## Testing for different block lengths
 
@@ -784,11 +797,15 @@ The distribution of $Y= \max\{X_1, \ldots, X_{m}\}$ has CDF $\exp[-\{\theta(m-1)
 #| fig-width: 10
 #| fig-height: 6
 load("/home/lbelzile/Documents/Dropbox/Publications/Shared Anthony-Leo/BlockSize/results/power_mar.RData")
-ggplot(
-  data = res_st_df |> dplyr::filter(shape == 0),
+
+gg_power_mar1 <- ggplot(
+  data = res_st_df |>
+    dplyr::group_by(theta, nobs, alternative, m) |>
+    dplyr::summarize(power_av = mean(power)) |>
+    dplyr::mutate(alternative = factor(alternative, levels = 1:3, labels = paste0("A",1:3))),
   mapping = aes(
     x = theta,
-    y = 100 * power,
+    y = 100 * power_av,
     col = alternative,
     linetype = nobs
   )
@@ -810,23 +827,14 @@ ggplot(
   MetBrewer::scale_color_met_d(name = "Hiroshige") +
   theme_minimal() +
   theme(legend.position = 'bottom')
-```
-
-## Power study - max-autoregressive
-
-```{r}
-#| eval: true
-#| echo: false
-#| out-width: '100%'
-#| fig-width: 10
-#| fig-height: 5
-#| fig-align: 'center'
 load("/home/lbelzile/Documents/Dropbox/Publications/Shared Anthony-Leo/BlockSize/results/power_st_block.RData")
- ggplot(
-  data = res_st2_df |> dplyr::filter(shape == 0),
+gg_power_mar2 <-  ggplot(
+  data = res_st2_df |>
+    dplyr::group_by(theta, nobs, alternative,block) |>
+    dplyr::summarize(power_av = mean(power)),
   mapping = aes(
     x = theta,
-    y = 100 * power,
+    y = 100 * power_av,
     col = alternative,
     linetype = nobs
   )
@@ -842,12 +850,15 @@ load("/home/lbelzile/Documents/Dropbox/Publications/Shared Anthony-Leo/BlockSize
     x = expression(theta),
     linetype = "n",
     y = "power (%)",
-    subtitle = "Max first-order autoregressive process"
+    #subtitle = "Max first-order autoregressive process"
   ) +
   scale_x_continuous(transform = "reverse") +
   scale_y_continuous(limits = c(0, NA), expand = expansion()) +
   MetBrewer::scale_color_met_d(name = "Hiroshige") +
   theme_minimal() +
+  theme(legend.position = 'none')
+gg_power_mar1 / gg_power_mar2 +
+  plot_layout(guides = "collect",)  &
   theme(legend.position = 'bottom')
 ```
 
@@ -1320,11 +1331,11 @@ gg50dens <- ggplot() +
                 aes(col = "8"), linewidth = 1.5, n = 1001) +
   stat_function(fun = function(x){
     mev::dgev(x, loc = fit16[1], scale = fit16[2], shape = fit16[3])},
-                aes(col = "16"), linewidth = 1.5, n = 1001) +
+                aes(col = "9"), linewidth = 1.5, n = 1001) +
   scale_y_continuous(limits = c(0, 0.2), expand = expansion()) +
   scale_x_continuous(limits = c(100, 370) * 0.6, expand = expansion()) +
   scale_color_manual(name = 'block length (days)',
-                      breaks=paste0(c(1L,2L,4L,8L,16L)),
+                      breaks = paste0(c(1L,2L,4L,8L,9L)),
                      labels = paste0(c(1L,2L,4L,8L,16L)),
                      values = cols
                       ) +

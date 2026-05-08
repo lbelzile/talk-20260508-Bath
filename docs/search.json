@@ -77,6 +77,13 @@
     "text": "Literature review\nSurprisingly, very little work in the area.\n\nWang et al. (2016) suggest combining multiple goodness-of-fit tests (such as Anderson–Darling or Kolmogorov–Smirnov).\nunpublished work of Dkengne et al. (2020) suggests parameter stability plot built using max-stability."
   },
   {
+    "objectID": "Seminar_Bath.html#efficiency-considerations",
+    "href": "Seminar_Bath.html#efficiency-considerations",
+    "title": "How long should a block be?",
+    "section": "Efficiency considerations",
+    "text": "Efficiency considerations\n\n\nFigure 4: Ratios of lengths of asymptotic confidence intervals based on a random sample of \\(m\\) GEV observations and on the sample maximum only."
+  },
+  {
     "objectID": "Seminar_Bath.html#testing-for-different-block-lengths",
     "href": "Seminar_Bath.html#testing-for-different-block-lengths",
     "title": "How long should a block be?",
@@ -179,7 +186,7 @@
     "href": "Seminar_Bath.html#location-parameters-of-stationary-sequences",
     "title": "How long should a block be?",
     "section": "Location parameters of stationary sequences",
-    "text": "Location parameters of stationary sequences\nMax-stability holds asymptotically, but with \\(m\\theta\\) rather than \\(m\\).\n\n\n\nFigure 4: MAR with \\(\\xi=0\\) and \\(\\theta=0.5\\): time series of simulated values (left) and location parameters of the Gumbel maxima based on extrapolating to blocks of size \\(m\\), taking \\(\\log(m)\\) (iid) and \\(\\log(m\\theta)\\) (stationary) as location parameters."
+    "text": "Location parameters of stationary sequences\nMax-stability holds asymptotically, but with \\(m\\theta\\) rather than \\(m\\).\n\n\n\nFigure 5: MAR with \\(\\xi=0\\) and \\(\\theta=0.5\\): time series of simulated values (left) and location parameters of the Gumbel maxima based on extrapolating to blocks of size \\(m\\), taking \\(\\log(m)\\) (iid) and \\(\\log(m\\theta)\\) (stationary) as location parameters."
   },
   {
     "objectID": "Seminar_Bath.html#power-curves---max-autoregressive",
@@ -187,13 +194,6 @@
     "title": "How long should a block be?",
     "section": "Power curves - max autoregressive",
     "text": "Power curves - max autoregressive"
-  },
-  {
-    "objectID": "Seminar_Bath.html#power-study---max-autoregressive",
-    "href": "Seminar_Bath.html#power-study---max-autoregressive",
-    "title": "How long should a block be?",
-    "section": "Power study - max-autoregressive",
-    "text": "Power study - max-autoregressive"
   },
   {
     "objectID": "Seminar_Bath.html#comments-on-power-curves",
@@ -263,7 +263,7 @@
     "href": "Seminar_Bath.html#diagnostic-plots-1",
     "title": "How long should a block be?",
     "section": "Diagnostic plots",
-    "text": "Diagnostic plots\n\n\nFigure 5: Gumbel plot of \\(m\\)-day maxima against standard Gumbel plotting positions \\(-\\log[-\\log\\{i/(n_m+1)\\}]\\) for the Cheeseboro wind gust data.\n\nPlot à la Cox et al. (2002). With Gumbel fit, lines should be parallel."
+    "text": "Diagnostic plots\n\n\nFigure 6: Gumbel plot of \\(m\\)-day maxima against standard Gumbel plotting positions \\(-\\log[-\\log\\{i/(n_m+1)\\}]\\) for the Cheeseboro wind gust data.\n\nPlot à la Cox et al. (2002). With Gumbel fit, lines should be parallel."
   },
   {
     "objectID": "Seminar_Bath.html#p-values-for-test-for-wind-gusts-at-cheeseboro",
@@ -312,7 +312,7 @@
     "href": "Seminar_Bath.html#risk-assessment-for-abisko-rainfall",
     "title": "How long should a block be?",
     "section": "Risk assessment for Abisko rainfall",
-    "text": "Risk assessment for Abisko rainfall\n\n\nFigure 6: Time series of three-day cumulated rainfall measurements (in mm) and profile likelihood for the probability of having a summer rainfall exceeding 69.9mm based on the GEV model fitted to weekly, monthly and seasonal maxima (right)."
+    "text": "Risk assessment for Abisko rainfall\n\n\nFigure 7: Time series of three-day cumulated rainfall measurements (in mm) and profile likelihood for the probability of having a summer rainfall exceeding 69.9mm based on the GEV model fitted to weekly, monthly and seasonal maxima (right)."
   },
   {
     "objectID": "Seminar_Bath.html#summary-1",

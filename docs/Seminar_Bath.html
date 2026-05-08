@@ -255,6 +255,12 @@ Figure&nbsp;3: GEV parameters based on max-stable (dashed), and the penultimate 
 <li>unpublished work of <span class="citation" data-cites="Dkengne:2020">Dkengne et al. (<a href="#/references" role="doc-biblioref" onclick="">2020</a>)</span> suggests parameter stability plot built using max-stability.</li>
 </ul>
 </section>
+<section id="efficiency-considerations" class="slide level2">
+<h2>Efficiency considerations</h2>
+
+<img data-src="figures/Efficiencies.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%" id="fig-ARE"><p class="caption">
+Figure&nbsp;4: Ratios of lengths of asymptotic confidence intervals based on a random sample of <span class="math inline">\(m\)</span> GEV observations and on the sample maximum only.
+</p></section>
 <section id="testing-for-different-block-lengths" class="slide level2">
 <h2>Testing for different block lengths</h2>
 <div style="font-size: 85%;">
@@ -495,16 +501,12 @@ The distribution of $Y= \max\{X_1, \ldots, X_{m}\}$ has CDF $\exp[-\{\theta(m-1)
 
 -->
 <img data-src="Seminar_Bath_files/figure-revealjs/fig-tavares77-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%" id="fig-tavares77"><p class="caption">
-Figure&nbsp;4: MAR with <span class="math inline">\(\xi=0\)</span> and <span class="math inline">\(\theta=0.5\)</span>: time series of simulated values (left) and location parameters of the Gumbel maxima based on extrapolating to blocks of size <span class="math inline">\(m\)</span>, taking <span class="math inline">\(\log(m)\)</span> (iid) and <span class="math inline">\(\log(m\theta)\)</span> (stationary) as location parameters.
+Figure&nbsp;5: MAR with <span class="math inline">\(\xi=0\)</span> and <span class="math inline">\(\theta=0.5\)</span>: time series of simulated values (left) and location parameters of the Gumbel maxima based on extrapolating to blocks of size <span class="math inline">\(m\)</span>, taking <span class="math inline">\(\log(m)\)</span> (iid) and <span class="math inline">\(\log(m\theta)\)</span> (stationary) as location parameters.
 </p></section>
 <section id="power-curves---max-autoregressive" class="slide level2 smaller">
 <h2>Power curves - max autoregressive</h2>
 
 <img data-src="Seminar_Bath_files/figure-revealjs/unnamed-chunk-4-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
-<section id="power-study---max-autoregressive" class="slide level2">
-<h2>Power study - max-autoregressive</h2>
-
-<img data-src="Seminar_Bath_files/figure-revealjs/unnamed-chunk-5-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="comments-on-power-curves" class="slide level2">
 <h2>Comments on power curves</h2>
 <ul>
@@ -570,7 +572,7 @@ t_{u,i} &amp;= 1 - H\left[n\mathsf{ECDF}(\nu_i; \boldsymbol{v}_b)-1; n, \nu_i\ri
 <section id="coverage-of-simultaneous-intervals" class="slide level2">
 <h2>Coverage of simultaneous intervals</h2>
 
-<img data-src="Seminar_Bath_files/figure-revealjs/unnamed-chunk-6-1.png" width="960" class="r-stretch"></section>
+<img data-src="Seminar_Bath_files/figure-revealjs/unnamed-chunk-5-1.png" width="960" class="r-stretch"></section>
 <section>
 <section id="data-applications" class="title-slide slide level1 center" data-background-color="#002855" color="white">
 <h1>Data applications</h1>
@@ -586,7 +588,7 @@ t_{u,i} &amp;= 1 - H\left[n\mathsf{ECDF}(\nu_i; \boldsymbol{v}_b)-1; n, \nu_i\ri
 <h2>Diagnostic plots</h2>
 
 <img data-src="Seminar_Bath_files/figure-revealjs/fig-gumbelplot-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%" id="fig-gumbelplot"><p class="caption">
-Figure&nbsp;5: Gumbel plot of <span class="math inline">\(m\)</span>-day maxima against standard Gumbel plotting positions <span class="math inline">\(-\log[-\log\{i/(n_m+1)\}]\)</span> for the Cheeseboro wind gust data.
+Figure&nbsp;6: Gumbel plot of <span class="math inline">\(m\)</span>-day maxima against standard Gumbel plotting positions <span class="math inline">\(-\log[-\log\{i/(n_m+1)\}]\)</span> for the Cheeseboro wind gust data.
 </p><div style="font-size: 65%;">
 <p>Plot <em>à la</em> <span class="citation" data-cites="Cox.Isham.Northrop:2002">Cox et al. (<a href="#/references" role="doc-biblioref" onclick="">2002</a>)</span>. With Gumbel fit, lines should be parallel.</p>
 </div>
@@ -716,14 +718,14 @@ Table&nbsp;2: P-values (rounded to three digits) for the test of max-stability.
 <!-- \alpha_b = 2 \min_{i=1}^n \left\{ \min\left\{H\left[n\mathsf{ECDF}(\nu_i; \boldsymbol{v}_b); n, \nu_i\right], 1 - H\left[n\mathsf{ECDF}(\nu_i; \boldsymbol{v}_b)-1; n, \nu_i\right]\right\}\right\}. -->
 <!-- $$ {#eq-alpha-boot} -->
 <!-- To obtain simultaneous intervals with level of significance $\alpha$, they instead draw intervals with level $\alpha^*$ being the $\alpha$ quantile of $\alpha_1, \ldots, \alpha_B.$ The pointwise and simultaneous confidence intervals can be calculated for the original sample at $\boldsymbol{\nu}$ through $[H^{-1}(\alpha/2; \nu_i,n), H^{-1}(1-\alpha/2; \nu_i,n)]$ and $[H^{-1}(\alpha^*/2; \nu_i,n), H^{-1}(1-\alpha^*/2; \nu_i,n)].$ The method described above, however, does not account for the estimation uncertainty and potentially different sample sizes from bootstrap replications. We therefore propose a modification hereafter.  -->
-<img data-src="Seminar_Bath_files/figure-revealjs/unnamed-chunk-8-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<img data-src="Seminar_Bath_files/figure-revealjs/unnamed-chunk-7-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
 <section id="risk-extrapolation" class="slide level2">
 <h2>Risk extrapolation</h2>
 <div style="font-size: 65%;">
 <p>The block length can have a sizeable impact on risk estimation (sample maximum is 92 mph <span class="math inline">\(\sim\)</span> 148km/h). Shape of <span class="math inline">\(\widehat{\xi}=0.18\)</span> for <span class="math inline">\(m=1,\)</span> versus <span class="math inline">\(\xi=-0.09\)</span> for <span class="math inline">\(m=4.\)</span></p>
 </div>
 
-<img data-src="Seminar_Bath_files/figure-revealjs/unnamed-chunk-9-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section>
+<img data-src="Seminar_Bath_files/figure-revealjs/unnamed-chunk-8-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section>
 <section id="inference-for-extremes" class="slide level2">
 <h2>Inference for extremes</h2>
 <p>Use GEV model fitted to blocks of size <span class="math inline">\(4\)</span> days to calculate risk measures for the maximum 50 years wind gust, obtained through max-stability.</p>
@@ -762,7 +764,7 @@ Table&nbsp;2: P-values (rounded to three digits) for the test of max-stability.
 <h2>Risk assessment for Abisko rainfall</h2>
 
 <img data-src="Seminar_Bath_files/figure-revealjs/fig-plots-Abisko-1.png" width="1056" class="r-stretch quarto-figure-center" id="fig-plots-Abisko"><p class="caption">
-Figure&nbsp;6: Time series of three-day cumulated rainfall measurements (in mm) and profile likelihood for the probability of having a summer rainfall exceeding 69.9mm based on the GEV model fitted to weekly, monthly and seasonal maxima (right).
+Figure&nbsp;7: Time series of three-day cumulated rainfall measurements (in mm) and profile likelihood for the probability of having a summer rainfall exceeding 69.9mm based on the GEV model fitted to weekly, monthly and seasonal maxima (right).
 </p></section>
 <section id="summary-1" class="slide level2">
 <h2>Summary</h2>
